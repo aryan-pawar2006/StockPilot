@@ -6,7 +6,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import org.hibernate.annotations.NotFound;
+
+import java.time.LocalDateTime;
 
 //this s class which will represent the entity or items that we will manage :
 @Entity
@@ -14,13 +15,18 @@ public class ItemEntity {
        @Id
        @GeneratedValue(strategy = GenerationType.IDENTITY)
        Integer Id;
-       @NotBlank
        String Name;
-       @NotNull
-       Double Rate;
-       @NotNull
        Double Price;
+       LocalDateTime LoadedDate;
+       Double Quantity;
 
+    public Double getQuantity() {
+        return Quantity;
+    }
+
+    public LocalDateTime getLoadedDate() {
+        return LoadedDate;
+    }
 
     public Integer getId() {
         return Id;
@@ -30,9 +36,6 @@ public class ItemEntity {
         return Name;
     }
 
-    public Double getRate() {
-        return Rate;
-    }
 
     public Double getPrice() {
         return Price;
@@ -46,11 +49,15 @@ public class ItemEntity {
         Name = name;
     }
 
-    public void setRate(Double rate) {
-        Rate = rate;
-    }
-
     public void setPrice(Double price) {
         Price = price;
+    }
+
+    public void setLoadedDate(LocalDateTime loadedDate) {
+        LoadedDate = loadedDate;
+    }
+
+    public void setQuantity(Double quantity) {
+        Quantity = quantity;
     }
 }
