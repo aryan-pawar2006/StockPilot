@@ -1,10 +1,10 @@
 package org.example.stockpilot.controller;
 
-import org.example.stockpilot.entity.ItemEntity;
+import org.example.stockpilot.dto.ItemRequestDTO;
+import org.example.stockpilot.dto.ItemResponseDTO;
 import org.example.stockpilot.service.OwnerIntImp;
 import org.example.stockpilot.service.StockOtherFeature;
 import org.example.stockpilot.service.UserIntImp;
-import org.hibernate.cache.spi.support.AbstractReadWriteAccess;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -26,43 +26,43 @@ public class StockController {
 
     //implement all the  owner methods:
     @PostMapping("/addItem")
-    public ItemEntity addItem(@RequestBody ItemEntity item)
+    public ItemResponseDTO addItem(@RequestBody ItemRequestDTO item)
     {
         return owner.addItem(item);
     }
 
-    @PostMapping("/addStock/{itemId}/{stock}")
-    public ItemEntity addStock(@PathVariable Integer itemId,@PathVariable Double stock)
+    @PutMapping("/addStock/{itemId}/{stock}")
+    public ItemResponseDTO addStock(@PathVariable Integer itemId,@PathVariable Double stock)
     {
         return owner.addStock(itemId,stock);
     }
 
     @PutMapping("/removingStock/{itemId}/{stock}")
-    public ItemEntity updateItem(@PathVariable Integer itemId,@PathVariable Double stock)
+    public ItemResponseDTO updateItem(@PathVariable Integer itemId,@PathVariable Double stock)
     {
         return owner.removeStock(itemId, stock);
     }
 
     @DeleteMapping("/deleteItem/{itemId}")
-    public ItemEntity deleteItem(@PathVariable Integer itemId)
+    public ItemResponseDTO deleteItem(@PathVariable Integer itemId)
     {
         return owner.deleteItem(itemId);
     }
 
     @GetMapping("/getItem/{itemId}")
-    public ItemEntity getItem(@PathVariable Integer itemId)
+    public ItemResponseDTO getItem(@PathVariable Integer itemId)
     {
         return owner.getItem(itemId);
     }
 
     @GetMapping("/getAllItems")
-    public List<ItemEntity> getAllItems()
+    public List<ItemResponseDTO> getAllItems()
     {
         return owner.getAllItems();
     }
 
     @PutMapping("/updateItemPrice/{itemId}/{price}")
-    public ItemEntity updatePrice(@PathVariable Integer itemId,@PathVariable Double price)
+    public ItemResponseDTO updatePrice(@PathVariable Integer itemId,@PathVariable Double price)
     {
         return owner.updateItemPrice(itemId, price);
     }
@@ -70,32 +70,26 @@ public class StockController {
     //create all the APi's for the User Interface:
 
     @GetMapping("/getByName/{name}")
-    public ItemEntity getByName(@PathVariable String name)
+    public ItemResponseDTO getByName(@PathVariable String name)
     {
         return userIntImp.getItemByName(name);
     }
 
     @GetMapping("/getById/{itemId}")
-    public ItemEntity getById(@PathVariable Integer itemId)
+    public ItemResponseDTO getById(@PathVariable Integer itemId)
     {
         return userIntImp.getItemById(itemId);
     }
 
-    @GetMapping("/getAllItems")
-    public List<ItemEntity> getAllStockOfItems()
-    {
-        return userIntImp.getAllItems();
-    }
-
     //create the rest APi's for the Other Features of the Stock Implementation:
     @PutMapping("/validateStock")
-    public List<ItemEntity> validateStock()
+    public List<ItemResponseDTO> validateStock()
     {
         return stockIntImp.validetItemStock();
     }
 
     @PostMapping("maxselledItem")
-    public ItemEntity maxSelledItem()
+    public ItemResponseDTO maxSelledItem()
     {
         return  stockIntImp.maxSellItem();
     }

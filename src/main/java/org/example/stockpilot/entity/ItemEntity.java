@@ -15,7 +15,7 @@ public class ItemEntity {
        @Id
        @GeneratedValue(strategy = GenerationType.IDENTITY)
        Integer Id;
-       String Name;
+       String name;
        Double Price;
        LocalDateTime LoadedDate;
        Double Quantity;
@@ -33,7 +33,7 @@ public class ItemEntity {
     }
 
     public String getName() {
-        return Name;
+        return name;
     }
 
 
@@ -45,8 +45,8 @@ public class ItemEntity {
         Id = id;
     }
 
-    public void setName(String name) {
-        Name = name;
+    public void setName(String name1) {
+        name = name1;
     }
 
     public void setPrice(Double price) {

@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface entityRepository extends JpaRepository<ItemEntity,Integer> {
+    ItemEntity getItemByName(String name);
 }

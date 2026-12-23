@@ -1,5 +1,6 @@
 package org.example.stockpilot.service;
 
+import org.example.stockpilot.dto.ItemResponseDTO;
 import org.example.stockpilot.entity.ItemEntity;
 import org.example.stockpilot.repository.entityRepository;
 import org.hibernate.cache.spi.support.AbstractReadWriteAccess;
@@ -16,7 +17,8 @@ public class StockOtherFeatureImp implements StockOtherFeature{
     }
 
     @Override
-    public List<ItemEntity> validetItemStock() {
+    public List<ItemResponseDTO> validetItemStock() {
+        List<ItemResponseDTO> res=new ArrayList<>();
         List<ItemEntity> itemsList=repository.findAll();
         List<ItemEntity> resList=new ArrayList<>();
         for (ItemEntity item:itemsList)
@@ -26,16 +28,35 @@ public class StockOtherFeatureImp implements StockOtherFeature{
                 resList.add(item);
             }
         }
-        return resList;
+
+        for (ItemEntity newitem:resList)
+        {
+            ItemResponseDTO responseDTO =new ItemResponseDTO();
+            responseDTO.setId(newitem.getId());
+            responseDTO.setName(newitem .getName());
+            responseDTO.setLoadedDate(newitem.getLoadedDate());
+            responseDTO.setPrice(newitem.getPrice());
+            responseDTO.setQuantity(newitem.getQuantity());
+
+            res.add(responseDTO);
+        }
+        if (res.isEmpty())
+        {
+          throw new RuntimeException("Item with the inValid stock does not found !");
+        }
+        else
+        {
+            return res;
+        }
     }
 
     @Override
-    public ItemEntity maxSellItem() {
+    public ItemResponseDTO maxSellItem() {
         List<ItemEntity> itemsList=repository.findAll();
         ItemEntity maxSellItem=new ItemEntity();
         for (ItemEntity item:itemsList)
         {
-            if (item.getQuantity()> maxSellItem().getQuantity())
+            if ((maxSellItem.getQuantity()==null) || item.getQuantity()> maxSellItem.getQuantity())
             {
                 maxSellItem.setId(item.getId());
                 maxSellItem.setQuantity(item.getQuantity());
@@ -45,7 +66,14 @@ public class StockOtherFeatureImp implements StockOtherFeature{
             }
 
         }
-        return maxSellItem;
+
+        ItemResponseDTO responseDTO =new ItemResponseDTO();
+        responseDTO.setId(maxSellItem.getId());
+        responseDTO.setName(maxSellItem .getName());
+        responseDTO.setLoadedDate(maxSellItem.getLoadedDate());
+        responseDTO.setPrice(maxSellItem.getPrice());
+        responseDTO.setQuantity(maxSellItem.getQuantity());
+        return responseDTO;
     }
 
     @Override

@@ -1,9 +1,12 @@
 package org.example.stockpilot.service;
 
+import org.example.stockpilot.dto.ItemRequestDTO;
+import org.example.stockpilot.dto.ItemResponseDTO;
 import org.example.stockpilot.entity.ItemEntity;
 import org.example.stockpilot.repository.entityRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 @Service
 public class OwnerIntImp implements OwnerInt{
@@ -14,55 +17,117 @@ public class OwnerIntImp implements OwnerInt{
     }
 
     @Override
-    public ItemEntity addItem(ItemEntity item) {
-       repo.save(item);
-       return item;
+    public ItemResponseDTO addItem(ItemRequestDTO item) {
+        ItemEntity newiItem=new ItemEntity();
+        newiItem.setName(item.getName());
+        newiItem.setLoadedDate(item.getLoadedDate());
+        newiItem.setPrice(item.getPrice());
+        newiItem.setQuantity(item.getQuantity());
+
+        repo.save(newiItem);
+
+        ItemResponseDTO responseDTO =new ItemResponseDTO();
+        responseDTO.setId(newiItem.getId());
+        responseDTO.setName(newiItem .getName());
+        responseDTO.setLoadedDate(newiItem.getLoadedDate());
+        responseDTO.setPrice(newiItem.getPrice());
+        responseDTO.setQuantity(newiItem.getQuantity());
+       return responseDTO;
     }
 
     @Override
-    public ItemEntity addStock(Integer itemId, Double stock) {
-        ItemEntity item=repo.findById(itemId)
+    public ItemResponseDTO addStock(Integer itemId, Double stock) {
+        ItemEntity newitem=repo.findById(itemId)
                         .orElseThrow(()->new RuntimeException("item doeas not found !"));
-        item.setQuantity(item.getQuantity()+stock);
-        return item;
+        newitem.setQuantity(newitem.getQuantity()+stock);
+
+        ItemResponseDTO responseDTO =new ItemResponseDTO();
+        responseDTO.setId(newitem.getId());
+        responseDTO.setName(newitem .getName());
+        responseDTO.setLoadedDate(newitem.getLoadedDate());
+        responseDTO.setPrice(newitem.getPrice());
+        responseDTO.setQuantity(newitem.getQuantity());
+
+        return responseDTO;
     }
 
     @Override
-    public ItemEntity removeStock(Integer itemId, Double stock) {
-        ItemEntity item=repo.findById(itemId)
+    public ItemResponseDTO removeStock(Integer itemId, Double stock) {
+        ItemEntity newitem=repo.findById(itemId)
                 .orElseThrow(()->new RuntimeException("item doesn't found !"));
 
-        item.setQuantity(item.getQuantity()-stock);
-        return item;
+        newitem.setQuantity(newitem.getQuantity()-stock);
+
+        ItemResponseDTO responseDTO =new ItemResponseDTO();
+        responseDTO.setId(newitem.getId());
+        responseDTO.setName(newitem .getName());
+        responseDTO.setLoadedDate(newitem.getLoadedDate());
+        responseDTO.setPrice(newitem.getPrice());
+        responseDTO.setQuantity(newitem.getQuantity());
+        return responseDTO;
     }
 
     @Override
-    public ItemEntity deleteItem(Integer itemId) {
-        ItemEntity item=repo.findById(itemId)
+    public ItemResponseDTO deleteItem(Integer itemId) {
+        ItemEntity newitem=repo.findById(itemId)
                 .orElseThrow(()->new RuntimeException("iten does not found!"));
 
         repo.deleteById(itemId);
-        return item;
+
+        ItemResponseDTO responseDTO =new ItemResponseDTO();
+        responseDTO.setId(newitem.getId());
+        responseDTO.setName(newitem .getName());
+        responseDTO.setLoadedDate(newitem.getLoadedDate());
+        responseDTO.setPrice(newitem.getPrice());
+        responseDTO.setQuantity(newitem.getQuantity());
+        return responseDTO;
     }
 
     @Override
-    public ItemEntity getItem(Integer itemId) {
-        return repo.findById(itemId)
+    public ItemResponseDTO getItem(Integer itemId) {
+        ItemEntity newitem= repo.findById(itemId)
                 .orElseThrow(()->new RuntimeException("item does not found!"));
 
+        ItemResponseDTO responseDTO =new ItemResponseDTO();
+        responseDTO.setId(newitem.getId());
+        responseDTO.setName(newitem .getName());
+        responseDTO.setLoadedDate(newitem.getLoadedDate());
+        responseDTO.setPrice(newitem.getPrice());
+        responseDTO.setQuantity(newitem.getQuantity());
+
+        return responseDTO;
     }
 
     @Override
-    public List<ItemEntity> getAllItems() {
-        return repo.findAll();
+    public List<ItemResponseDTO> getAllItems() {
+        List<ItemResponseDTO> res = new ArrayList<>();
+        for (ItemEntity newitem:repo.findAll()) {
+            ItemResponseDTO responseDTO =new ItemResponseDTO();
+            responseDTO.setId(newitem.getId());
+            responseDTO.setName(newitem .getName());
+            responseDTO.setLoadedDate(newitem.getLoadedDate());
+            responseDTO.setPrice(newitem.getPrice());
+            responseDTO.setQuantity(newitem.getQuantity());
+
+            res.add(responseDTO);
+        }
+        return res;
     }
 
     @Override
-    public ItemEntity updateItemPrice(Integer itemId, Double price) {
-        ItemEntity item =repo.findById(itemId)
+    public ItemResponseDTO updateItemPrice(Integer itemId, Double price) {
+        ItemEntity newitem =repo.findById(itemId)
                 .orElseThrow(()->new RuntimeException("item does not found !"));
 
-        item.setPrice(price);
-        return item;
+        newitem.setPrice(price);
+
+        ItemResponseDTO responseDTO =new ItemResponseDTO();
+        responseDTO.setId(newitem.getId());
+        responseDTO.setName(newitem .getName());
+        responseDTO.setLoadedDate(newitem.getLoadedDate());
+        responseDTO.setPrice(newitem.getPrice());
+        responseDTO.setQuantity(newitem.getQuantity());
+
+        return responseDTO;
     }
 }
