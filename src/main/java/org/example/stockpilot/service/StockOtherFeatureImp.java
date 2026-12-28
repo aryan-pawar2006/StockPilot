@@ -2,8 +2,10 @@ package org.example.stockpilot.service;
 
 import org.example.stockpilot.dto.ItemResponseDTO;
 import org.example.stockpilot.entity.ItemEntity;
+import org.example.stockpilot.exception.ItemDoesNotFound;
 import org.example.stockpilot.repository.entityRepository;
-import org.hibernate.cache.spi.support.AbstractReadWriteAccess;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -17,7 +19,7 @@ public class StockOtherFeatureImp implements StockOtherFeature{
     }
 
     @Override
-    public List<ItemResponseDTO> validetItemStock() {
+    public ResponseEntity<List<ItemResponseDTO>> validetItemStock() {
         List<ItemResponseDTO> res=new ArrayList<>();
         List<ItemEntity> itemsList=repository.findAll();
         List<ItemEntity> resList=new ArrayList<>();
@@ -46,12 +48,13 @@ public class StockOtherFeatureImp implements StockOtherFeature{
         }
         else
         {
-            return res;
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(res);
         }
     }
 
     @Override
-    public ItemResponseDTO maxSellItem() {
+    public ResponseEntity<ItemResponseDTO> maxSellItem() {
         List<ItemEntity> itemsList=repository.findAll();
         ItemEntity maxSellItem=new ItemEntity();
         for (ItemEntity item:itemsList)
@@ -73,14 +76,15 @@ public class StockOtherFeatureImp implements StockOtherFeature{
         responseDTO.setLoadedDate(maxSellItem.getLoadedDate());
         responseDTO.setPrice(maxSellItem.getPrice());
         responseDTO.setQuantity(maxSellItem.getQuantity());
-        return responseDTO;
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(responseDTO);
     }
 
     @Override
-    public Double getItemAvailableStock(Integer itemId) {
+    public ResponseEntity<Double> getItemAvailableStock(Integer itemId) {
         ItemEntity item=repository.findById(itemId)
-                .orElseThrow(()->new RuntimeException("item does not found !"));
+                .orElseThrow(()->new ItemDoesNotFound("item does not found !"));
 
-        return item.getQuantity();
+        return ResponseEntity.status(HttpStatus.CREATED).body(item.getQuantity());
     }
 }

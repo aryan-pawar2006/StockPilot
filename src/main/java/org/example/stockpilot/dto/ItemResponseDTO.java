@@ -1,51 +1,68 @@
 package org.example.stockpilot.dto;
 
+import org.example.stockpilot.entity.ItemCompany;
+
 import java.time.LocalDateTime;
 
 public class ItemResponseDTO {
-  Integer Id;
-  String Name;
-  Double Price;
-  LocalDateTime LoadedDate;
-  Double Quantity;
+  Integer id;
+  String name;
+  Double price;
+  LocalDateTime loadedDate;
+  Double quantity;
+  ItemCompany company;
+
+
+  //create the getter:
 
   public Integer getId() {
-    return Id;
+    return id;
   }
 
   public String getName() {
-    return Name;
+    return name;
   }
 
   public Double getPrice() {
-    return Price;
+    return price;
   }
 
   public LocalDateTime getLoadedDate() {
-    return LoadedDate;
+    return loadedDate;
   }
 
   public Double getQuantity() {
-    return Quantity;
+    return quantity;
   }
 
+  public ItemCompany getCompany() {
+    return company;
+  }
+
+
+  //create the setter:
+
   public void setId(Integer id) {
-    Id = id;
+    this.id = id;
   }
 
   public void setName(String name) {
-    Name = name;
+    this.name = name;
   }
 
   public void setPrice(Double price) {
-    Price = price;
+    this.price = price;
   }
 
   public void setLoadedDate(LocalDateTime loadedDate) {
-    LoadedDate = loadedDate;
+    this.loadedDate = loadedDate;
   }
 
   public void setQuantity(Double quantity) {
-    Quantity = quantity;
+    this.quantity = quantity;
+  }
+
+  public void setCompany(ItemCompany company) {
+    this.company = company;
   }
 }

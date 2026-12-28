@@ -1,11 +1,8 @@
 package org.example.stockpilot.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import jakarta.persistence.*;
+import org.springframework.data.jpa.repository.EntityGraph;
+
 
 import java.time.LocalDateTime;
 
@@ -14,35 +11,42 @@ import java.time.LocalDateTime;
 public class ItemEntity {
        @Id
        @GeneratedValue(strategy = GenerationType.IDENTITY)
-       Integer Id;
+       Integer id;
        String name;
-       Double Price;
-       LocalDateTime LoadedDate;
-       Double Quantity;
+       Double price;
+       LocalDateTime loadedDate;
+       Double quantity;
+       //@ManyToOne(fetch = FetchType.EAGER) insted of making all the Items entity eagrly loading what we can do :
+       @ManyToOne(fetch = FetchType.LAZY)
+       @JoinColumn( name = "company_id")
+       ItemCompany company;
 
     public Double getQuantity() {
-        return Quantity;
+        return quantity;
     }
 
     public LocalDateTime getLoadedDate() {
-        return LoadedDate;
+        return loadedDate;
     }
 
     public Integer getId() {
-        return Id;
+        return id;
     }
 
     public String getName() {
         return name;
     }
 
+    public ItemCompany getCompany() {
+        return company;
+    }
 
     public Double getPrice() {
-        return Price;
+        return price;
     }
 
     public void setId(Integer id) {
-        Id = id;
+        this.id = id;
     }
 
     public void setName(String name1) {
@@ -50,14 +54,18 @@ public class ItemEntity {
     }
 
     public void setPrice(Double price) {
-        Price = price;
+       this.price = price;
     }
 
     public void setLoadedDate(LocalDateTime loadedDate) {
-        LoadedDate = loadedDate;
+        this.loadedDate = loadedDate;
     }
 
     public void setQuantity(Double quantity) {
-        Quantity = quantity;
+        this.quantity = quantity;
+    }
+
+    public void setCompany(ItemCompany company) {
+        this.company = company;
     }
 }
